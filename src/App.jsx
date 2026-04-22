@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { MapPin, TrendingUp, Sparkles, Key, ArrowRight, MessageCircle } from 'lucide-react';
-
+import videoHero from './assets/Hero-video.mp4';
 // --- Mock Data ---
 const properties = [
   {
@@ -48,17 +48,20 @@ export default function LuxuryRealEstateLanding() {
 
       {/* --- Hero Section --- */}
       <section className="relative h-[90vh] md:h-screen flex items-center justify-center overflow-hidden">
-        <motion.div 
-          className="absolute inset-0 z-0"
-          style={{ y: parallaxY }}
-        >
-          <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/40 via-zinc-950/60 to-zinc-950 z-10" />
-          <img 
-            src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
-            alt="Fachada luxuosa" 
-            className="w-full h-full object-cover scale-105"
-          />
-        </motion.div>
+       <motion.div className="absolute inset-0 z-0" style={{ y: parallaxY }}>
+  {/* O gradiente escuro por cima continua para dar leitura ao texto */}
+  <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/40 via-zinc-950/60 to-zinc-950 z-10" />
+  
+  {/* A tag de vídeo */}
+  <video
+    src={videoHero} 
+    autoPlay 
+    loop 
+    muted 
+    playsInline
+    className="w-full h-full object-cover scale-105"
+  />
+</motion.div>
 
         <div className="relative z-20 max-w-4xl mx-auto px-6 text-center mt-20">
           <motion.div initial="hidden" animate="visible" variants={fadeIn}>
